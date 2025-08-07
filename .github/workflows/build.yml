@@ -1,9 +1,6 @@
 name: Build
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
   build:
@@ -22,7 +19,7 @@ jobs:
 
     name: Build ${{ matrix.ARCH }}
 
-    runs-on: ${{ matrix.RUNS_ON }}
+    runs-on: puzl-ubuntu-latest
 
     env:
       ARCH: ${{ matrix.ARCH }}
@@ -48,7 +45,7 @@ jobs:
     name: Create release and upload artifacts
     needs:
       - build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v4
